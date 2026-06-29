@@ -93,21 +93,26 @@ print("Optical Flow Generated")
 # -----------------------
 # Convert Flow to Image
 # -----------------------
-flow = flow_up[0].permute(1, 2, 0).cpu().numpy()
+flow_up = padder.unpad(flow_up[0]).permute(1, 2, 0).cpu().numpy()
 
-flow_img = flow_viz.flow_to_image(flow)
+flow_img = flow_viz.flow_to_image(flow_up)
 
 # -----------------------
 # Save Output
 # -----------------------
 os.makedirs("data/outputs", exist_ok=True)
 
-output_path = "data/outputs/flow_visualization.png"
+# Save raw optical flow so it can be reused later for warping
+np.save("data/outputs/flow.npy", flow_up)
+
+flow_npy_path = "data/outputs/flow.npy"
+visualization_path = "data/outputs/flow_visualization.png"
 
 cv2.imwrite(
-    output_path,
+    visualization_path,
     flow_img[:, :, ::-1]
 )
 
-print(f"Saved: {output_path}")
+print(f"Saved: {flow_npy_path}")
+print(f"Saved: {visualization_path}")
 print("Done!")
