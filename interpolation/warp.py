@@ -1,70 +1,58 @@
 import os
+import sys
+from pathlib import Path
+
 import cv2
 import numpy as np
 
-# -----------------------
-# Paths
-# -----------------------
-IMAGE_PATH = "data/raw/day1.png"
-FLOW_PATH = "data/outputs/flow.npy"
-OUTPUT_PATH = "data/outputs/day3.png"
+ROOT_DIR = Path(__file__).resolve().parent.parent
+if str(ROOT_DIR) not in sys.path:
+    sys.path.append(str(ROOT_DIR))
 
-# -----------------------
-# Load Image
-# -----------------------
-image = cv2.imread(IMAGE_PATH)
+OUTPUT_DIR = ROOT_DIR / "data" / "outputs"
+OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
-if image is None:
-    raise FileNotFoundError(f"Image not found: {IMAGE_PATH}")
 
-image = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
+def warp_image(image: np.ndarray, flow: np.ndarray, factor: float) -> np.ndarray:
+    """Warp an image by applying a scaled optical flow field."""
+    height, width = flow.shape[:2]
 
-# Resize to match RAFT input
-image = cv2.resize(image, (512, 512))
+    x, y = np.meshgrid(np.arange(width), np.arange(height))
+    map_x = (x + flow[:, :, 0] * factor).astype(np.float32)
+    map_y = (y + flow[:, :, 1] * factor).astype(np.float32)
 
-# -----------------------
-# Load Optical Flow
-# -----------------------
-flow = np.load(FLOW_PATH)
+    return cv2.remap(
+        image,
+        map_x,
+        map_y,
+        interpolation=cv2.INTER_LINEAR,
+        borderMode=cv2.BORDER_REFLECT
+    )
 
-print("Flow shape:", flow.shape)
 
-# -----------------------
-# Create Coordinate Grid
-# -----------------------
-h, w = flow.shape[:2]
+def generate_frames(day1_path: str, flow_path: str) -> dict:
+    """Generate Day2, Day3, and Day4 from Day1 and the raw flow tensor."""
+    image = cv2.imread(day1_path)
+    if image is None:
+        raise FileNotFoundError(f"Day1 image not found: {day1_path}")
 
-grid_x, grid_y = np.meshgrid(
-    np.arange(w),
-    np.arange(h)
-)
+    flow = np.load(flow_path)
 
-grid_x = grid_x.astype(np.float32)
-grid_y = grid_y.astype(np.float32)
+    stages = {
+        "day2": 0.25,
+        "day3": 0.50,
+        "day4": 0.75
+    }
 
-# -----------------------
-# Warp halfway (Day3)
-# -----------------------
-t = 0.5
+    output_paths = {}
+    for label, factor in stages.items():
+        warped = warp_image(image, flow, factor)
+        target_path = OUTPUT_DIR / f"{label}.png"
+        cv2.imwrite(str(target_path), warped)
+        output_paths[label] = str(target_path)
 
-map_x = grid_x + flow[:, :, 0] * t
-map_y = grid_y + flow[:, :, 1] * t
+    return output_paths
 
-warped = cv2.remap(
-    image,
-    map_x,
-    map_y,
-    interpolation=cv2.INTER_LINEAR,
-    borderMode=cv2.BORDER_REFLECT
-)
 
-# -----------------------
-# Save Output
-# -----------------------
-os.makedirs("data/outputs", exist_ok=True)
-
-warped_bgr = cv2.cvtColor(warped, cv2.COLOR_RGB2BGR)
-cv2.imwrite(OUTPUT_PATH, warped_bgr)
-
-print(f"Saved: {OUTPUT_PATH}")
-print("Done!")
+if __name__ == "__main__":
+    print(generate_frames("data/raw/day1.png", "data/outputs/flow.npy"))

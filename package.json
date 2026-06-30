@@ -1,0 +1,7 @@
+{
+  "name": "satellite-temporal-interpolation",
+  "private": true,
+  "scripts": {
+    "dev": "./venv/bin/streamlit run app/app.py --server.headless true --server.port 8501"
+  }
+}
