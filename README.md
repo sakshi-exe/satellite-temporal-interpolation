@@ -2,7 +2,7 @@
 
 > ISRO Hackathon Project – AI-based Temporal Resolution Enhancement for Satellite Imagery
 
-## 📌 Overview
+##  Overview
 
 Satellite imagery is often affected by low temporal resolution due to cloud cover, revisit intervals, and missing observations. This project generates intermediate satellite images between two available timestamps using Optical Flow and AI-based image warping.
 
@@ -131,7 +131,7 @@ Example:
 
 ---
 
-## ▶ Installation
+##  Installation
 
 Clone the repository
 
@@ -173,7 +173,7 @@ pip install -r requirements.txt
 
 ---
 
-## ▶️ Run the Application
+## ▶Run the Application
 
 ```bash
 streamlit run app/app.py
