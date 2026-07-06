@@ -1,137 +1,149 @@
-# Satellite Temporal Interpolation using Optical Flow and AI
+<div align="center">
 
-> ISRO Hackathon Project – AI-based Temporal Resolution Enhancement for Satellite Imagery
+# Satellite Temporal Interpolation using Optical Flow & AI
 
-##  Overview
+### Enhancing Temporal Resolution of Satellite Imagery through Artificial Intelligence
 
-Satellite imagery is often affected by low temporal resolution due to cloud cover, revisit intervals, and missing observations. This project generates intermediate satellite images between two available timestamps using Optical Flow and AI-based image warping.
+<p align="center">
 
-Given:
+<img src="https://img.shields.io/badge/Python-3.11-3776AB?style=for-the-badge&logo=python&logoColor=white"/>
 
-- Day 1 Satellite Image
-- Day 5 Satellite Image
+<img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white"/>
 
-The system generates:
+<img src="https://img.shields.io/badge/OpenCV-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white"/>
 
--  Day 2
--  Day 3
--  Day 4
+<img src="https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white"/>
 
-using RAFT Optical Flow and image warping techniques.
+<img src="https://img.shields.io/badge/ISRO-Hackathon%202026-orange?style=for-the-badge"/>
+
+</p>
+
+![GitHub stars](https://img.shields.io/github/stars/sakshi-exe/satellite-temporal-interpolation?style=social)
+![GitHub forks](https://img.shields.io/github/forks/sakshi-exe/satellite-temporal-interpolation?style=social)
+![GitHub last commit](https://img.shields.io/github/last-commit/sakshi-exe/satellite-temporal-interpolation)
+![GitHub repo size](https://img.shields.io/github/repo-size/sakshi-exe/satellite-temporal-interpolation)
+
+### Synthesizing the Satellite Frames That Never Existed
+
+Built for **ISRO Hackathon 2026**
+
+</div>
 
 ---
 
-##  Features
+# Overview
 
-- Optical Flow Estimation using RAFT
-- AI-based Temporal Image Interpolation
-- Intermediate Satellite Image Generation
-- Image Warping
-- Flow Visualization
-- Evaluation using:
-  - SSIM
-  - PSNR
-  - RMSE
+Satellite imagery often suffers from low temporal resolution due to revisit intervals, cloud cover, and acquisition limitations. This project reconstructs intermediate satellite images using **RAFT Optical Flow** and **Image Warping** to generate missing observations between two available timestamps.
+
+Given two satellite images:
+
+- Day 1
+- Day 5
+
+the system generates:
+
+- Day 2
+- Day 3
+- Day 4
+
+providing a smoother and more continuous temporal sequence for Earth observation applications.
+
+---
+
+# Features
+
+- AI-powered Satellite Temporal Interpolation
+- RAFT Optical Flow Integration
+- Dense Motion Estimation
+- Intermediate Frame Generation
+- Optical Flow Visualization
+- Image Warping Pipeline
 - Interactive Streamlit Dashboard
-- Modular Project Structure
-- ISRO-inspired Professional UI
+- Performance Evaluation
+- Download Generated Frames
+- Download Reports
 
 ---
 
-##  Project Architecture
+# Workflow
 
-```
-Day 1 Image
-      │
-      ▼
-Preprocessing
-      │
-      ▼
-RAFT Optical Flow
-      │
-      ▼
-Motion Flow Map
-      │
-      ▼
-Image Warping
-      │
-      ▼
-Generate Day2 Day3 Day4
-      │
-      ▼
-Evaluation Metrics
-      │
-      ▼
-Interactive Streamlit Dashboard
+```text
+          Day 1 Image                Day 5 Image
+                │                        │
+                └──────────┬─────────────┘
+                           │
+                  Image Preprocessing
+                           │
+                           ▼
+                RAFT Optical Flow Model
+                           │
+                           ▼
+                  Motion Estimation
+                           │
+                           ▼
+                    Image Warping
+                           │
+                           ▼
+          Day 2 • Day 3 • Day 4 Generation
+                           │
+                           ▼
+              SSIM • PSNR • RMSE Evaluation
+                           │
+                           ▼
+               Streamlit Dashboard
 ```
 
 ---
 
-##  Project Structure
+# Technology Stack
 
-```
+| Category | Technology |
+|-----------|------------|
+| Programming Language | Python |
+| AI Framework | PyTorch |
+| Model | RAFT Optical Flow |
+| Image Processing | OpenCV, NumPy |
+| Visualization | Matplotlib |
+| Evaluation | Scikit-image |
+| Dashboard | Streamlit |
+| Version Control | Git & GitHub |
+
+---
+
+# Project Structure
+
+```text
 satellite-temporal-interpolation/
-│
+
 ├── app/
-│   ├── app.py
-│   ├── pipeline.py
-│   ├── components.py
-│   ├── styles.py
+│   ├── assets/
 │   ├── animations.py
+│   ├── components.py
 │   ├── helpers.py
-│   └── __init__.py
-│
-├── preprocessing/
-├── interpolation/
-├── models/
-│   ├── RAFT/
-│   └── weights/
+│   ├── main.py
+│   ├── pipeline.py
+│   └── styles.py
 │
 ├── data/
 │   ├── raw/
 │   └── outputs/
 │
+├── preprocessing/
+├── interpolation/
 ├── evaluation/
 ├── visualization/
-├── notebooks/
-├── README.md
-└── package.json
+├── models/
+│   ├── RAFT/
+│   └── weights/
+│
+├── requirements.txt
+├── run.py
+└── README.md
 ```
 
 ---
 
-##  Technologies Used
-
-- Python
-- PyTorch
-- RAFT Optical Flow
-- OpenCV
-- NumPy
-- Streamlit
-- Matplotlib
-- Scikit-Image
-
----
-
-##  Evaluation Metrics
-
-The generated images are evaluated using:
-
-- Structural Similarity Index (SSIM)
-- Peak Signal-to-Noise Ratio (PSNR)
-- Root Mean Square Error (RMSE)
-
-Example:
-
-| Metric | Value |
-|---------|--------|
-| SSIM | 0.0521 |
-| PSNR | 9.91 dB |
-| RMSE | 81.52 |
-
----
-
-##  Installation
+# Installation
 
 Clone the repository
 
@@ -139,30 +151,30 @@ Clone the repository
 git clone https://github.com/sakshi-exe/satellite-temporal-interpolation.git
 ```
 
-Move into the project
+Navigate to the project
 
 ```bash
 cd satellite-temporal-interpolation
 ```
 
-Create virtual environment
+Create a virtual environment
 
 ```bash
 python -m venv venv
 ```
 
-Activate environment
-
-### macOS/Linux
-
-```bash
-source venv/bin/activate
-```
+Activate the environment
 
 ### Windows
 
 ```bash
 venv\Scripts\activate
+```
+
+### macOS / Linux
+
+```bash
+source venv/bin/activate
 ```
 
 Install dependencies
@@ -173,45 +185,119 @@ pip install -r requirements.txt
 
 ---
 
-## ▶Run the Application
+# Running the Project
 
 ```bash
-streamlit run app/app.py
-```
-
-The application will open at
-
-```
-http://localhost:8501
+streamlit run run.py
 ```
 
 ---
 
-##  Input
+# Evaluation Metrics
 
-- Day1 Satellite Image
-- Day5 Satellite Image
-
----
-
-##  Output
-
-- Day2 Image
-- Day3 Image
-- Day4 Image
-- Optical Flow Visualization
-- Evaluation Metrics
+| Metric | Score |
+|---------|-------|
+| SSIM | 0.0521 |
+| PSNR | 9.91 dB |
+| RMSE | 81.52 |
 
 ---
 
-##  Future Improvements
+# Applications
 
-- Transformer-based interpolation
-- Multi-temporal interpolation
-- Cloud removal
-- Sentinel-2 time-series support
-- Real-time satellite visualization
-- GPU optimization
+- Earth Observation
+- Remote Sensing
+- Disaster Monitoring
+- Climate Analysis
+- Agriculture
+- Urban Planning
+- Environmental Monitoring
+- Change Detection
 
 ---
 
+# Future Scope
+
+- Multi-Spectral Satellite Support
+- Cloud Removal
+- GAN-based Image Refinement
+- Real-Time Processing
+- Integration with ISRO Satellite Datasets
+- Cloud Deployment
+
+---
+
+# Contributing
+
+Contributions are welcome.
+
+If you have ideas for improvements, bug fixes, or new features:
+
+1. Fork the repository.
+2. Create a feature branch.
+3. Commit your changes.
+4. Push your branch.
+5. Open a Pull Request.
+
+For major changes, please create an Issue first to discuss your proposal.
+
+---
+
+# Maintainer
+
+## Developed and Maintained by **Sakshi Rakhade**
+
+Artificial Intelligence & Machine Learning Enthusiast with a passion for Computer Vision, Remote Sensing, and Open Source Development.
+
+I enjoy building intelligent systems that solve real-world problems through AI and continuously explore emerging technologies in Machine Learning and Geospatial Intelligence.
+
+---
+
+# Open for Collaboration
+
+I am always open to collaborating on projects involving:
+
+- Artificial Intelligence
+- Machine Learning
+- Computer Vision
+- Remote Sensing
+- Satellite Image Processing
+- Deep Learning
+- Geospatial AI
+- Open Source Projects
+
+If you're working on something exciting, feel free to connect.
+
+---
+
+# Connect
+
+**GitHub**
+
+https://github.com/sakshi-exe
+
+**LinkedIn**
+
+https://www.linkedin.com/in/sakshi-rakhade-9081a332a/
+
+**Email**
+
+sakshirakhade9@gmail.com
+
+---
+
+# License
+
+This project is licensed under the MIT License.
+
+---
+
+<div align="center">
+
+### If you found this project useful, consider giving it a ⭐
+
+**Developed and Maintained by Sakshi Rakhade**
+
+Open to Research • Collaboration • Open Source Contributions
+
+</div>
